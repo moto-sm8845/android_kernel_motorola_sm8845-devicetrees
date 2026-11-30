@@ -1,3 +1,27 @@
+CONFIG_YES=y
+
+ifeq ($(CONFIG_MMI_DEVICE_DTBS),$(CONFIG_YES))
+dtbo-$(CONFIG_ARCH_CANOE)  += canoe-camera.dtbo \
+                              canoe-camera-v2.dtbo \
+                              alor-camera.dtbo
+
+dtbo-$(CONFIG_VANTG_DTB) += canoe-camera-sensor-vantg-evb.dtbo \
+                            canoe-camera-sensor-vantg-evt1.dtbo
+
+dtbo-$(CONFIG_BLANC_DTB) += canoe-camera-sensor-blanc-evb.dtbo \
+                            alor-camera-sensor-blanc-evb.dtbo \
+                            alor-camera-sensor-blanc-dvt1b.dtbo
+
+dtbo-$(CONFIG_VANTAGE_DTB) += alor-camera-sensor-vantage-dvt1b.dtbo
+
+dtbo-$(CONFIG_AVR_DTB) += alor-camera-sensor-avr-evb.dtbo
+
+dtbo-$(CONFIG_MAKALU_DTB) += alor-camera-sensor-makalu-evb.dtbo
+
+dtbo-$(CONFIG_ELETRE_DTB) += alor-camera-sensor-eletre-evb.dtbo
+
+else
+
 dtbo-$(CONFIG_ARCH_CANOE)   += canoe-camera.dtbo \
 	alor-interposer-camera.dtbo \
 	alor-interposer-camera-sensor-cdp.dtbo \
@@ -27,3 +51,5 @@ dtbo-$(CONFIG_ARCH_BOURTZI) += bourtzi-camera.dtbo \
 	bourtzi-camera-sensor-qrd.dtbo \
 	bourtzi-camera-sensor-cdp.dtbo \
 	bourtzi-camera-sensor-rcm.dtbo
+
+endif # end of CONFIG_MMI_DEVICE_DTBS
