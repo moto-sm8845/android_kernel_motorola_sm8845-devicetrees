@@ -1213,13 +1213,12 @@ def _get_dtb_lists(target, dt_overlay_supported):
                 # print("target:{} product:{} append dtb_list name {}".format(target, product, dtb.get("name")))
                 ret["dtb_list"].append({"name": "{}".format(dtb.get("name"))})
 
-    for dtb_node in [target] + _platform_map[target].get("binary_compatible_with", []):
-        ret["dtb_list"].extend(_platform_map[dtb_node].get("dtb_list", []))
         if dt_overlay_supported:
             for dtbo in _platform_map[dtb_node].get("dtbo_list", []):
                 if (dtbo.get("product","default") == product) or (dtbo.get("product","default") == "default") :
                     # print("target:{} product:{} append dtbo_list name {}".format(target, product, dtbo.get("name")))
                     ret["dtbo_list"].append({"name": "{}".format(dtbo.get("name"))})
+            ret["custom_dtbo_img_list"].extend(_platform_map[dtb_node].get("custom_dtbo_img_list", []))
         else:
             # Translate the dtbo list into dtbs we can append to main dtb_list
             for dtb in _platform_map[dtb_node].get("dtb_list", []):
