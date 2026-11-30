@@ -1,0 +1,154 @@
+/* Copyright (c) 2025 Motorola Mobility LLC. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*
+   This file is used for all blanc products include prc, row, na etc.
+*/
+
+#include "alor-moto-common-overlay-base.dtsi"
+#include "alor-moto-common-overlay.dtsi"
+#include "alor-blanc-fingerprint-overlay.dtsi"
+#include "alor-moto-common-charger.dtsi"
+#include "alor-makalu-charger-overlay.dtsi"
+#include "alor-qrd-peach-vantage.dtsi"
+#include "alor-makalu-sensors-overlay.dtsi"
+#include "alor-makalu-haptics-overlay.dtsi"
+#include "alor-makalu-thermal-overlay.dtsi"
+#include "moto-makalu-camera-pmic.dtsi"
+#include "alor-makalu-touchscreen-thp-overlay.dtsi"
+#include <dt-bindings/phy/qcom,usb3-3nm-qmp-combo.h>
+
+&tlmm {
+
+	qcom,gpios-reserved = <36 37 38 39 40 41 42 43 46 148 149 58 59>;
+
+	key_ai_default: key_ai_default {
+		mux {
+			pins = "gpio124";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio124";
+			bias-pull-up;
+			input-enable;
+		};
+	};
+};
+
+&soc {
+	gpio_keys {
+		compatible = "gpio-keys";
+		label = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&key_ai_default>;
+
+		ai_assist {
+			label = "ai_assist";
+			gpios = <&tlmm 124 GPIO_ACTIVE_LOW>;
+			linux,input-type = <EV_KEY>;
+			linux,code = <KEY_SEARCH>;
+			gpio-key,wakeup;
+			debounce-interval = <15>;
+			linux,can-disable;
+		};
+	};
+};
+
+&wcd_usbss {
+	status = "disabled";
+};
+&redriver {
+	status = "disabled";
+};
+
+&qupv3_se5_i2c {
+	status = "ok";
+
+	gpio_expander: aw95016a@20 {
+		compatible = "awinic,aw95016a";
+		reg = <0x20>; /* AD pin connected to GND */
+
+		gpio-controller;
+		#gpio-cells = <2>;
+
+		/* Reset GPIO if connected */
+		reset-gpios = <&tlmm 161 GPIO_ACTIVE_HIGH>;
+
+		/* Optional: Configure edge control for output timing */
+		awinic,edge-control = <0>; /* 0.5ns edge control */
+	};
+};
+
+&qupv3_se20_i2c {
+	status = "ok";
+};
+
+&eusb2_phy0 {
+	dummy-supply = <&pmih010x_eusb2_repeater>;
+	usb-repeater = <&pmih010x_eusb2_repeater>;
+};
+
+&usb_qmp_dp_phy {
+	pinctrl-names = "unused";
+};
+
+&usb0 {
+	usb-role-switch;
+	pinctrl-names = "default";
+	pinctrl-0 = <&usb3phy_portselect_gpio>;
+	gpios = <&tlmm 60 0>;
+
+
+	/delete-property/ qcom,wcd_usbss;
+
+	dwc3@a600000 {
+		usb-phy = <&eusb2_phy0>, <&usb_qmp_dp_phy>;
+		maximum-speed = "high-speed";
+		snps,usb2-gadget-lpm-disable;
+		snps,usb2-lpm-disable;
+	};
+};
+
+&sdhc_2 {
+       status = "disabled";
+};
+
+&pmih010x_eusb2_repeater {
+        qcom,param-override-seq =
+                /* <value reg_offset> */
+                /* Adjust HS transmit amplitude */
+                <0xb 0x51
+                /* Squelch Detector Threshold */
+                 0x4 0x54
+                /* Tx pre-emphasis tuning */
+                 0x5 0x57>;
+        qcom,host-param-override-seq =
+                /* <value reg_offset> */
+                /* Adjust HS transmit amplitude */
+                <0xb 0x51
+                /* Disconnect Threshold */
+                 0x6 0x53
+                /* Squelch Detector Threshold */
+                 0x4 0x54
+                /* Slew */
+                 0x0 0x55
+                /* Tx pre-emphasis tuning */
+                 0x5 0x57>;
+};
+
+&pm8010_n {
+    status = "disabled";
+};
+&pm8010_m {
+    status = "disabled";
+};
