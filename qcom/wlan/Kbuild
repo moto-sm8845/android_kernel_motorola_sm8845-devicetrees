@@ -26,6 +26,16 @@ ifeq ($(CONFIG_ARCH_X1P42100),y)
 dtbo-y += x1p42100-kiwi-cnss.dtbo
 dtbo-y += x1p42100-wcn7760-cnss.dtbo
 endif
+ifeq ($(CONFIG_MMI_DEVICE_DTBS),y)
+
+dtbo-$(CONFIG_VANTG_DTB) += canoe-peach-cnss-vantg-evb.dtbo
+dtbo-$(CONFIG_BLANC_DTB) += alor-qrd-peach-blanc-evb.dtbo
+dtbo-$(CONFIG_MAKALU_DTB) += alor-qrd-peach-makalu-evb.dtbo
+dtbo-$(CONFIG_VANTAGE_DTB) += alor-qrd-peach-vantage-dvt1b.dtbo
+dtbo-$(CONFIG_AVR_DTB) += alor-qrd-wcn7750-avr-evb.dtbo
+dtbo-$(CONFIG_ELETRE_DTB) += alor-qrd-wcn7750-eletre-evb.dtbo
+
+else
 
 ifeq ($(CONFIG_ARCH_CANOE),y)
 dtbo-y += canoe-kiwi-cnss.dtbo
@@ -46,6 +56,8 @@ dtbo-y += alor-mtp-peach.dtbo
 dtbo-y += alor-qrd-peach.dtbo
 dtbo-y += alor-rcm-peach.dtbo
 endif
+
+endif  # end of CONFIG_MMI_DEVICE_DTBS
 
 ifeq ($(CONFIG_ARCH_CHORA),y)
 dtbo-y += chora-atp-wcn6450.dtbo
