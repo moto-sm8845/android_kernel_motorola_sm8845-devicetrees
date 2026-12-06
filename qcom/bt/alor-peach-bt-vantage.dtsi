@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * this file is based on alor-peach-bt.dtsi
+ */
+
+/delete-node/ &fm_rtc6226;
