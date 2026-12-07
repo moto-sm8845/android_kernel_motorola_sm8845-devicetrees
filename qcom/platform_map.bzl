@@ -1,4 +1,4 @@
-load("//soc-repo:moto_product.bzl", "mmi_product_name")
+load("//vendor/motorola/sm8845:moto_product.bzl", "mmi_product_name")
 
 _platform_map = {
     "autogvm": {
@@ -561,7 +561,7 @@ _platform_map = {
                     "x1p42100-cdp-v2-overlay.dtbo",
                     "x1p42100-cdp-v3-overlay.dtbo",
                 ],
-                "config_file": "//soc-repo/arch/arm64/boot/dts/vendor:qcom/hamoa_dtbo.config",
+                "config_file": "//vendor/motorola/sm8845/arch/arm64/boot/dts/vendor:qcom/hamoa_dtbo.config",
             },
         ],
         "binary_compatible_with": ["x1p42100"],
@@ -1191,7 +1191,7 @@ _platform_map = {
                     "mahua-idp-cologne-overlay.dtbo",
                     "mahua-rcm-cologne-overlay.dtbo",
                 ],
-                "config_file": "//soc-repo/arch/arm64/boot/dts/vendor:qcom/mahua_dtbo.config",
+                "config_file": "//vendor/motorola/sm8845/arch/arm64/boot/dts/vendor:qcom/mahua_dtbo.config",
             },
         ],
     },
