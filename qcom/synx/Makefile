@@ -1,4 +1,4 @@
-SYNX_KERNEL_ROOT=${ANDROID_BUILD_TOP}/vendor/qcom/opensource/synx-kernel
+SYNX_KERNEL_ROOT=${ANDROID_BUILD_TOP}/kernel/platform/kernel-6.12/vendor/motorola/sm8845-modules/qcom/opensource/synx-kernel
 
 KBUILD_OPTIONS += SYNX_DEVICETREE_ROOT=$(KERNEL_SRC)/$(M)
 KBUILD_OPTIONS += KBUILD_DTC_INCLUDE+=$(SYNX_KERNEL_ROOT)

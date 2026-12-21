@@ -1,4 +1,5 @@
-AUDIO_KERNEL_ROOT=${ANDROID_BUILD_TOP}/vendor/qcom/opensource/audio-kernel/include
+AUDIO_KERNEL_ROOT=${ANDROID_BUILD_TOP}/kernel/platform/kernel-6.12/vendor/motorola/sm8845-modules/qcom/opensource/audio-kernel/include
+
 
 KBUILD_OPTIONS += KBUILD_DTC_INCLUDE=$(AUDIO_KERNEL_ROOT)
 KBUILD_OPTIONS += KBUILD_EXTMOD_DTS=.

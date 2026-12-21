@@ -119,6 +119,33 @@ _platform_map = {
             {"name": "alor-avr-evb-overlay.dtbo", "product": "eletre"},
             {"name": "alor-eletre-evb-overlay.dtbo", "product": "eletre"},
         ],
+        "techpack_dtbo_list": [
+            # keep sorted
+            # Alor SoC-level techpack overlays (board-id <0 0>)
+            {"name": "alor-audio.dtbo"},
+            {"name": "alor-camera.dtbo"},
+            {"name": "alor-dsp.dtbo"},
+            {"name": "alor-eva.dtbo"},
+            {"name": "alor-gpu.dtbo"},
+            {"name": "alor-hfi-core.dtbo"},
+            {"name": "alor-hw-fence.dtbo"},
+            {"name": "alor-ipa.dtbo"},
+            {"name": "alor-sde.dtbo"},
+            {"name": "alor-smem-mailbox.dtbo"},
+            {"name": "alor-vidc.dtbo"},
+            {"name": "canoe-synx.dtbo"},
+            # Board-level techpack overlays
+            {"name": "alor-audio-moto-avr-evb.dtbo", "product": "avr"},
+            {"name": "alor-camera-sensor-avr-evb.dtbo", "product": "avr"},
+            {"name": "alor-qrd-wcn7750-avr-evb.dtbo", "product": "avr"},
+            {"name": "alor-sde-display-avr-evb-overlay.dtbo", "product": "avr"},
+            {"name": "alor-wcn7750-bt-avr-evb.dtbo", "product": "avr"},
+            {"name": "alor-audio-moto-vantage-dvt1b.dtbo", "product": "vantage"},
+            {"name": "alor-camera-sensor-vantage-dvt1b.dtbo", "product": "vantage"},
+            {"name": "alor-peach-bt-vantage-dvt1b.dtbo", "product": "vantage"},
+            {"name": "alor-qrd-peach-vantage-dvt1b.dtbo", "product": "vantage"},
+            {"name": "alor-sde-display-vantage-dvt1b-overlay.dtbo", "product": "vantage"},
+        ],
     },
     "alor-le": {
         "dtb_list": [
@@ -1204,31 +1231,65 @@ def _get_dtb_lists(target, dt_overlay_supported):
     ret = {
         "dtb_list": [],
         "dtbo_list": [],
+        "techpack_dtbo_list": [],
         "custom_dtbo_img_list": [],
     }
     product = mmi_product_name
+    # The shared canoe_perf kernel serves both avr and vantage. Keep both
+    # products' trees in the build; the device makefiles pick their own files
+    # with the merge wildcards.
+    products = [product]
+    if product in ("avr", "vantage"):
+        products = ["avr", "vantage"]
+    seen_dtbs = {}
+    seen_dtbos = {}
+    seen_techpack_dtbos = {}
     for dtb_node in [target] + _platform_map[target].get("binary_compatible_with", []):
         for dtb in _platform_map[dtb_node].get("dtb_list", []):
-            if (dtb.get("product","default") == product) or (dtb.get("product","default") == "default") :
-                # print("target:{} product:{} append dtb_list name {}".format(target, product, dtb.get("name")))
-                ret["dtb_list"].append({"name": "{}".format(dtb.get("name"))})
+            dtb_product = dtb.get("product", "default")
+            if (dtb_product in products) or (dtb_product == "default"):
+                dtb_name = "{}".format(dtb.get("name"))
+                if dtb_name not in seen_dtbs:
+                    seen_dtbs[dtb_name] = True
+                    ret["dtb_list"].append({"name": dtb_name})
 
         if dt_overlay_supported:
             for dtbo in _platform_map[dtb_node].get("dtbo_list", []):
-                if (dtbo.get("product","default") == product) or (dtbo.get("product","default") == "default") :
-                    # print("target:{} product:{} append dtbo_list name {}".format(target, product, dtbo.get("name")))
-                    ret["dtbo_list"].append({"name": "{}".format(dtbo.get("name"))})
+                dtbo_product = dtbo.get("product", "default")
+                if (dtbo_product in products) or (dtbo_product == "default"):
+                    dtbo_name = "{}".format(dtbo.get("name"))
+                    if dtbo_name not in seen_dtbos:
+                        seen_dtbos[dtbo_name] = True
+                        ret["dtbo_list"].append({"name": dtbo_name})
+            for dtbo in _platform_map[dtb_node].get("techpack_dtbo_list", []):
+                dtbo_product = dtbo.get("product", "default")
+                if (dtbo_product in products) or (dtbo_product == "default"):
+                    dtbo_name = "{}".format(dtbo.get("name"))
+                    if dtbo_name not in seen_techpack_dtbos:
+                        seen_techpack_dtbos[dtbo_name] = True
+                        ret["techpack_dtbo_list"].append({"name": dtbo_name})
             ret["custom_dtbo_img_list"].extend(_platform_map[dtb_node].get("custom_dtbo_img_list", []))
         else:
             # Translate the dtbo list into dtbs we can append to main dtb_list
             for dtb in _platform_map[dtb_node].get("dtb_list", []):
+                dtb_product = dtb.get("product", "default")
+                if (dtb_product not in products) and (dtb_product != "default"):
+                    continue
                 dtb_base = dtb["name"].replace(".dtb", "")
                 for dtbo in _platform_map[dtb_node].get("dtbo_list", []):
+                    dtbo_product = dtbo.get("product", "default")
+                    if (dtbo_product not in products) and (dtbo_product != "default"):
+                        continue
+                    if dtb_product != "default" and dtbo_product != "default" and dtb_product != dtbo_product:
+                        continue
                     if not dtbo.get("apq", True) and dtb.get("apq", False):
                         continue
 
                     dtbo_base = dtbo["name"].replace(".dtbo", "")
-                    ret["dtb_list"].append({"name": "{}-{}.dtb".format(dtb_base, dtbo_base)})
+                    combined_name = "{}-{}.dtb".format(dtb_base, dtbo_base)
+                    if combined_name not in seen_dtbs:
+                        seen_dtbs[combined_name] = True
+                        ret["dtb_list"].append({"name": combined_name})
 
     return ret
 
@@ -1237,6 +1298,9 @@ def get_dtb_list(target, dt_overlay_supported = True):
 
 def get_dtbo_list(target, dt_overlay_supported = True):
     return [dtb["name"] for dtb in _get_dtb_lists(target, dt_overlay_supported).get("dtbo_list", [])]
+
+def get_techpack_dtbo_list(target, dt_overlay_supported = True):
+    return [dtb["name"] for dtb in _get_dtb_lists(target, dt_overlay_supported).get("techpack_dtbo_list", [])]
 
 def get_custom_dtbo_img_list(target, dt_overlay_supported = True):
     return _get_dtb_lists(target, dt_overlay_supported).get("custom_dtbo_img_list", [])

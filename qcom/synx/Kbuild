@@ -1,5 +1,25 @@
+SYNX_DEVICETREE_ROOT ?= $(src)
+ifeq ($(MSM_ARCH),)
+ifeq ($(CONFIG_ARCH_CANOE),y)
+MSM_ARCH := canoe
+else ifeq ($(CONFIG_ARCH_ALOR),y)
+MSM_ARCH := canoe
+else ifeq ($(CONFIG_ARCH_SUN),y)
+MSM_ARCH := sun
+else ifeq ($(CONFIG_ARCH_PINEAPPLE),y)
+MSM_ARCH := pineapple
+else ifeq ($(CONFIG_ARCH_SERAPH),y)
+MSM_ARCH := seraph
+else ifeq ($(CONFIG_ARCH_ART),y)
+MSM_ARCH := art
+else
+MSM_ARCH := canoe
+endif
+endif
+
 # Use current $(MSM_ARCH) to set config/ makefile path
 SYNX_TARGET_MKFILE_PATH := $(SYNX_DEVICETREE_ROOT)/config/$(MSM_ARCH).mk
+
 # Check to see if current target makefile exists
 SYNX_TARGET_EXISTS := $(or $(and $(wildcard $(SYNX_TARGET_MKFILE_PATH)),y),n)
 
@@ -20,3 +40,5 @@ endif
 always-y	:= $(dtbo-y) $(dtb-y)
 subdir-y	:= $(dts-dirs)
 clean-files	:= *.dtb *.dtbo
+
+include $(srctree)/../vendor/motorola/sm8845-devicetrees/qcom/dtbo_from_dts.mk

@@ -13,8 +13,12 @@ kernel_dtstree(
             "qcom/**/*.dtsi",
             "qcom/**/*.dts",
             "qcom/**/*.dtso",
+            "qcom/**/Kbuild",
             "qcom/**/Makefile",
+            "qcom/dtbo_from_dts.mk",
+            "qcom/**/config/*.mk",
             "bindings/**/*",
+
         ],
         exclude = [
             "**/.*",
