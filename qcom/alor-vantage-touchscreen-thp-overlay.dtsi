@@ -36,7 +36,8 @@
 			function = "func2";
 			bias-disable; // No Pull
 			output-enable; // digital output, no invert
-			intput-disable; // prevent GPIO from being set to DIO
+			input-disable; // prevent GPIO from being set to DIO
+
 			power-source = <0>;
 		};
 		stylus_clk_suspend: stylus_clk_suspend {
@@ -44,7 +45,8 @@
 			function = "func2";
 			bias-high-impedance;
 			output-enable; // digital output, no invert
-			intput-disable; // prevent GPIO from being set to DIO
+			input-disable; // prevent GPIO from being set to DIO
+
 			power-source = <0>;
 		};
 	};

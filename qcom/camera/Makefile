@@ -1,4 +1,5 @@
-CAMERA_KERNEL_ROOT=${ANDROID_BUILD_TOP}/vendor/qcom/opensource/camera-kernel
+CAMERA_KERNEL_ROOT=${ANDROID_BUILD_TOP}/kernel/platform/kernel-6.12/vendor/motorola/sm8845-modules/qcom/opensource/camera-kernel
+
 
 KBUILD_OPTIONS += CAMERA_DEVICETREE_ROOT=$(KERNEL_SRC)/$(M)
 KBUILD_OPTIONS += KBUILD_DTC_INCLUDE=$(CAMERA_KERNEL_ROOT)

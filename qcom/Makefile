@@ -18,49 +18,57 @@ ifneq ($(CONFIG_ARCH_QTI_VM), y)
 ifeq ($(CONFIG_MMI_DEVICE_DTBS),y)
 
 ifeq ($(CONFIG_VANTG_DTB),y)
-CANOE_BASE_DTB += canoe-vantg-base.dtb canoe-v2-vantg-base.dtb
-CANOE_BOARDS += canoe-vantg-evb-overlay.dtbo \
+VANTG_BASE_DTB := canoe-vantg-base.dtb canoe-v2-vantg-base.dtb
+VANTG_BOARDS := canoe-vantg-evb-overlay.dtbo \
                 canoe-vantg-evt1-overlay.dtbo \
                 canoe-vantg-dvt1a-overlay.dtbo
+canoe-dtb-$(CONFIG_ARCH_CANOE) += $(call add-overlays, $(VANTG_BOARDS), $(VANTG_BASE_DTB))
+canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(VANTG_BOARDS) $(VANTG_BASE_DTB)
 endif
 
 ifeq ($(CONFIG_BLANC_DTB),y)
-ALOR_BASE_DTB += alor-blanc-base.dtb
-ALOR_BOARDS += alor-blanc-evb-overlay.dtbo \
-	       alor-blanc-dvt1b-overlay.dtbo \
-	       alor-blanc-mmw-overlay.dtbo
+BLANC_BASE_DTB := alor-blanc-base.dtb
+BLANC_BOARDS := alor-blanc-evb-overlay.dtbo \
+                alor-blanc-dvt1b-overlay.dtbo \
+                alor-blanc-mmw-overlay.dtbo
+canoe-dtb-$(CONFIG_ARCH_ALOR) += $(call add-overlays, $(BLANC_BOARDS), $(BLANC_BASE_DTB))
+canoe-overlays-dtb-$(CONFIG_ARCH_ALOR) += $(BLANC_BOARDS) $(BLANC_BASE_DTB)
 endif
 
 ifeq ($(CONFIG_MAKALU_DTB),y)
-ALOR_BASE_DTB += alor-makalu-base.dtb
-ALOR_BOARDS += alor-makalu-evb-overlay.dtbo
+MAKALU_BASE_DTB := alor-makalu-base.dtb
+MAKALU_BOARDS := alor-makalu-evb-overlay.dtbo
+canoe-dtb-$(CONFIG_ARCH_ALOR) += $(call add-overlays, $(MAKALU_BOARDS), $(MAKALU_BASE_DTB))
+canoe-overlays-dtb-$(CONFIG_ARCH_ALOR) += $(MAKALU_BOARDS) $(MAKALU_BASE_DTB)
 endif
 
 ifeq ($(CONFIG_VANTAGE_DTB),y)
-ALOR_BASE_DTB += alor-vantage-base.dtb
-ALOR_BOARDS += alor-vantage-dvt1b-overlay.dtbo \
-               alor-vantage-pvt-overlay.dtbo \
-               alor-vantage-japan-evt1-overlay.dtbo
+VANTAGE_BASE_DTB := alor-vantage-base.dtb
+VANTAGE_BOARDS := alor-vantage-dvt1b-overlay.dtbo \
+                  alor-vantage-pvt-overlay.dtbo \
+                  alor-vantage-japan-evt1-overlay.dtbo
+canoe-dtb-$(CONFIG_ARCH_ALOR) += $(call add-overlays, $(VANTAGE_BOARDS), $(VANTAGE_BASE_DTB))
+canoe-overlays-dtb-$(CONFIG_ARCH_ALOR) += $(VANTAGE_BOARDS) $(VANTAGE_BASE_DTB)
 endif
 
 ifeq ($(CONFIG_AVR_DTB),y)
-ALOR_BASE_DTB += alor-avr-base.dtb
-ALOR_BOARDS += alor-avr-evb-overlay.dtbo
+AVR_BASE_DTB := alor-avr-base.dtb
+AVR_BOARDS := alor-avr-evb-overlay.dtbo
+canoe-dtb-$(CONFIG_ARCH_ALOR) += $(call add-overlays, $(AVR_BOARDS), $(AVR_BASE_DTB))
+canoe-overlays-dtb-$(CONFIG_ARCH_ALOR) += $(AVR_BOARDS) $(AVR_BASE_DTB)
 endif
 
 ifeq ($(CONFIG_ELETRE_DTB),y)
+ELETRE_BASE_DTB := alor-avr-base.dtb
+ELETRE_BOARDS := alor-eletre-evb-overlay.dtbo
+canoe-dtb-$(CONFIG_ARCH_ALOR) += $(call add-overlays, $(ELETRE_BOARDS), $(ELETRE_BASE_DTB))
+canoe-overlays-dtb-$(CONFIG_ARCH_ALOR) += $(ELETRE_BOARDS)
 ifneq ($(CONFIG_AVR_DTB),y)
-ALOR_BASE_DTB += alor-avr-base.dtb
+canoe-overlays-dtb-$(CONFIG_ARCH_ALOR) += $(ELETRE_BASE_DTB)
 endif
-ALOR_BOARDS += alor-eletre-evb-overlay.dtbo
 endif
-
-canoe-dtb-$(CONFIG_ARCH_CANOE) += \
-	$(call add-overlays, $(CANOE_BOARDS), $(CANOE_BASE_DTB))
-
-canoe-dtb-$(CONFIG_ARCH_ALOR) += \
-	$(call add-overlays, $(ALOR_BOARDS), $(ALOR_BASE_DTB))
 else
+
 
 CANOE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb alor-interposer.dtb alor-interposer-v2.dtb whale.dtb
 CANOE_APQ_BASE_DTB += canoep.dtb canoep-v2.dtb canoep-tp.dtb canoep-tp-v2.dtb whalep.dtb canoep-sg.dtb canoep-sg-v2.dtb

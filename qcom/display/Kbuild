@@ -229,3 +229,5 @@ dtbo-$(CONFIG_ARCH_BENGAL) += display/bengal-sde.dtbo \
 always-y    := $(dtb-y) $(dtbo-y)
 subdir-y    := $(dts-dirs)
 clean-files    := *.dtb *.dtbo
+
+include $(srctree)/../vendor/motorola/sm8845-devicetrees/qcom/dtbo_from_dts.mk

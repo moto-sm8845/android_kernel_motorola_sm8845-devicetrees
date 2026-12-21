@@ -23,6 +23,7 @@
 #include "alor-vantage-touchscreen-thp-overlay.dtsi"
 #include "alor-qrd-peach-vantage.dtsi"
 #include "alor-vantage-thermal-overlay.dtsi"
+#include "nfc/st/alor-nfc-common-gpios.dtsi"
 
 &tlmm {
 	/* remove gpio73/74/75 as they are used as camera LDO enable pin*/
@@ -84,7 +85,20 @@
 			linux,can-disable;
 		};
 	};
+
+	st54spi_gpio {
+		status = "ok";
+		compatible = "st,st54spi_gpio";
+		gpio-power_nreset = <&tlmm 84 0x00>;
+	};
+
+	qcom_qbt: qcom,qbt_handler {
+		compatible = "qcom,qbt-handler";
+		qcom,ipc-gpio = <&tlmm 147 0x00>;
+		qcom,tp-boost = <&thp_goodix>;
+	};
 };
+
 
 &wcd_usbss {
 	status = "disabled";

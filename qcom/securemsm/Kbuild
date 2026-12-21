@@ -9,3 +9,5 @@ endif #CONFIG_ARCH_QTI_VM
 always-y    := $(dtb-y) $(dtbo-y)
 subdir-y    := $(dts-dirs)
 clean-files := *.dtb *.dtbo
+
+include $(srctree)/../vendor/motorola/sm8845-devicetrees/qcom/dtbo_from_dts.mk
