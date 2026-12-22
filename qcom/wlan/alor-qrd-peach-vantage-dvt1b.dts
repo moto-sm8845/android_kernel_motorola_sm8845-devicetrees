@@ -8,6 +8,10 @@
 
 #include "alor-peach-cnss.dtsi"
 
+&wlan_vendor_wonder {
+	status = "disabled";
+};
+
 #define VANTAGE_RADIO_JAPAN 3
 
 / {

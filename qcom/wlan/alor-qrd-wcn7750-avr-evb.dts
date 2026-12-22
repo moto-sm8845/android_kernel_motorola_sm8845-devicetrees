@@ -8,6 +8,14 @@
 
 #include "alor-wcn7750.dtsi"
 
+&icnss2 {
+	tsens = "msm-therm";
+};
+
+&wlan_vendor_wonder {
+	status = "disabled";
+};
+
 / {
 	model = "avr";
 	compatible = "qcom,alor-qrd", "qcom,alor", "qcom,qrd";
