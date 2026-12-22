@@ -26,6 +26,7 @@
 /* Reuse vantage thermal configuration as both products share the same sensors design. */
 #include "alor-avr-thermal-overlay.dtsi"
 #include "alor-avr-moto_uimem.dtsi"
+#include "nfc/nxp/alor-nfc-common-gpios.dtsi"
 
 &tlmm {
 
