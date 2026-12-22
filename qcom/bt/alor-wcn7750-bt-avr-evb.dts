@@ -8,6 +8,12 @@
 
 #include "alor-wcn7750-bt.dtsi"
 
+/delete-node/ &fm_rtc6226;
+
+&qupv3_se20_i2c {
+	status = "disabled";
+};
+
 / {
 	model = "avr";
 	compatible = "qcom,alor-cdp", "qcom,cdp", "qcom,alor-mtp", "qcom,alor", "qcom,mtp",
