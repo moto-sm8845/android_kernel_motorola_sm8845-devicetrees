@@ -23,6 +23,9 @@
 #include "alor-vantage-touchscreen-thp-overlay.dtsi"
 #include "alor-qrd-peach-vantage.dtsi"
 #include "alor-vantage-thermal-overlay.dtsi"
+/* moto_uimem.ko loads on both products; the node carries the same pool sizes
+ * as the driver's built-in defaults, so share avr's definition. */
+#include "alor-avr-moto_uimem.dtsi"
 #include "nfc/st/alor-nfc-common-gpios.dtsi"
 
 &tlmm {
