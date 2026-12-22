@@ -7,7 +7,10 @@
 /plugin/;
 
 #include "alor-peach-cnss.dtsi"
-#include "wonder.dtsi"
+
+&wlan_vendor_wonder {
+	status = "disabled";
+};
 
 #define VANTAGE_RADIO_JAPAN 3
 
