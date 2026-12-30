@@ -176,3 +176,21 @@
 		/* Tx pre-emphasis tuning */
 		 0x3 0x57>;
 };
+
+#include <dt-bindings/clock/qcom,alor-camcc.h>
+#include <dt-bindings/clock/qcom,alor-gcc.h>
+#include <dt-bindings/clock/qcom,cambistmclkcc-canoe.h>
+#include <dt-bindings/interconnect/qcom,alor.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+
+#include "audio/alor-audio-moto-vantage-common.dtsi"
+#include "camera/alor-camera-sensor-vantage-common.dtsi"
+#include "bt/alor-peach-bt.dtsi"
+#include "bt/alor-peach-bt-vantage.dtsi"
+#include "wlan/alor-peach-cnss.dtsi"
+#include "display/display/alor-sde-display-vantage.dtsi"
+
+&wlan_vendor_wonder {
+	status = "disabled";
+};

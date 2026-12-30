@@ -133,3 +133,30 @@
 		/* Tx pre-emphasis tuning */
 		 0x5 0x57>;
 };
+
+#include <dt-bindings/clock/qcom,alor-camcc.h>
+#include <dt-bindings/clock/qcom,alor-gcc.h>
+#include <dt-bindings/clock/qcom,cambistmclkcc-canoe.h>
+#include <dt-bindings/interconnect/qcom,alor.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+
+#include "audio/alor-audio-moto-avr-common.dtsi"
+#include "camera/alor-camera-sensor-avr-common.dtsi"
+#include "bt/alor-wcn7750-bt.dtsi"
+#include "wlan/alor-wcn7750.dtsi"
+#include "display/display/alor-sde-display-avr.dtsi"
+
+/delete-node/ &fm_rtc6226;
+
+&qupv3_se20_i2c {
+	status = "disabled";
+};
+
+&icnss2 {
+	tsens = "msm-therm";
+};
+
+&wlan_vendor_wonder {
+	status = "disabled";
+};

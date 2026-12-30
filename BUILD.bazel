@@ -34,3 +34,15 @@ kernel_dtstree(
     ],
     visibility = ["//visibility:public"],
 )
+
+filegroup(
+    name = "vantage_dtbo_config",
+    srcs = ["qcom/vantage_dtbo.config"],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "avr_dtbo_config",
+    srcs = ["qcom/avr_dtbo.config"],
+    visibility = ["//visibility:public"],
+)
